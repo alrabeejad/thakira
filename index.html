@@ -1,49 +1,170 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>THAKIRA | ذاكرة</title>
-<style>
-*{box-sizing:border-box}
-body{
-margin:0;
-min-height:100vh;
-background:#17251f;
-color:#f8f2e7;
-font-family:Arial,sans-serif;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:24px
-}
-main{max-width:600px}
-.logo{font-size:48px;color:#d7b77a;letter-spacing:5px;font-weight:bold}
-h1{font-size:36px}
-p{line-height:2;color:#ddd}
-.tagline{color:#d7b77a;font-size:20px}
-button{
-background:#d7b77a;
-color:#17251f;
-border:0;
-border-radius:10px;
-padding:14px 28px;
-font-size:17px;
-margin-top:20px
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d35">
+  <title>ذاكرة | THAKIRA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f8f6f0;
+      color: #203b32;
+    }
+    header {
+      background: #123d35;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo { font-size: 27px; font-weight: bold; letter-spacing: 2px; }
+    .logo small { display: block; font-size: 13px; color: #d7bd88; letter-spacing: 0; }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a { color: white; text-decoration: none; font-size: 14px; }
+    .hero {
+      text-align: center;
+      padding: 85px 20px;
+      background: linear-gradient(145deg, #16483c, #102f29);
+      color: white;
+    }
+    .hero .eyebrow { color: #d7bd88; letter-spacing: 3px; }
+    .hero h1 { font-size: clamp(38px, 7vw, 65px); margin: 20px 0; }
+    .hero p { font-size: 19px; line-height: 2; color: #e7e6dc; }
+    .hero button, .action {
+      border: 0;
+      border-radius: 30px;
+      background: #d7bd88;
+      color: #173a31;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    section { padding: 65px 7%; }
+    .section-title { text-align: center; margin-bottom: 35px; }
+    .section-title h2 { font-size: 30px; }
+    .section-title p { color: #777; line-height: 1.8; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 28px 22px;
+      border-radius: 18px;
+      border: 1px solid #eee8dc;
+      box-shadow: 0 5px 20px #18382c0b;
+      text-align: center;
+    }
+    .card .symbol { font-size: 38px; }
+    .card h3 { margin: 15px 0 8px; }
+    .card p { color: #777; line-height: 1.8; font-size: 14px; }
+    .story {
+      background: #eee9dc;
+      text-align: center;
+    }
+    .story blockquote {
+      max-width: 700px;
+      margin: 25px auto;
+      font-size: 23px;
+      line-height: 2;
+      color: #36584a;
+    }
+    footer {
+      background: #123d35;
+      color: white;
+      text-align: center;
+      padding: 35px 15px;
+      line-height: 2;
+    }
+    footer span { color: #d7bd88; }
+    @media (max-width: 600px) {
+      header { justify-content: center; text-align: center; }
+      nav { justify-content: center; }
+      .hero { padding: 60px 18px; }
+    }
+  </style>
 </head>
 <body>
-<main>
-<div class="logo">THAKIRA</div>
-<h1>ذاكرة</h1>
-<p class="tagline">كل حكاية بتستحق تضل عايشة.</p>
-<p>منصة تحفظ حكايات أجدادنا وأصواتهم وذكريات العائلة وتراثنا للأجيال القادمة.</p>
-<p>Every Story Deserves to Live Forever.</p>
-<button onclick="alert('أهلاً بك في ذاكرة ❤️')">ابدأ رحلتك</button>
-</main>
+  <header>
+    <div class="logo">THAKIRA <small>ذاكرة العائلة</small></div>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#family">عائلتنا</a>
+      <a href="#memories">الذكريات</a>
+      <a href="#heritage">تراثنا</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="eyebrow">THAKIRA · ذاكرة</div>
+      <h1>كل حكاية إلها ذاكرة</h1>
+      <p>نحفظ أصوات أحبابنا، ونوثّق حكاياتهم،<br>لتبقى قصص العائلة حيّة عبر الأجيال.</p>
+      <button onclick="document.getElementById('family').scrollIntoView({behavior:'smooth'})">
+        اكتشف ذاكرة عائلتك
+      </button>
+    </div>
+
+    <section id="family">
+      <div class="section-title">
+        <h2>جذورنا تبدأ من العائلة</h2>
+        <p>لكل جد وجدة حكاية تستحق أن تُروى.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="symbol">👴</div><h3>جد الأب</h3><p>حكايات من جذور العائلة وتاريخها.</p></div>
+        <div class="card"><div class="symbol">👵</div><h3>جدة الأب</h3><p>ذكريات البيت والأيام الجميلة.</p></div>
+        <div class="card"><div class="symbol">👴</div><h3>جد الأم</h3><p>قصص العمر والأماكن والرحلات.</p></div>
+        <div class="card"><div class="symbol">👵</div><h3>جدة الأم</h3><p>حكايات القلب والتراث والعادات.</p></div>
+      </div>
+    </section>
+
+    <section id="memories">
+      <div class="section-title">
+        <h2>ذاكرتنا في مكان واحد</h2>
+        <p>مساحة عائلية تجمع كل ما نحب أن يبقى.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="symbol">🎙️</div><h3>الحكايات الصوتية</h3><p>نحتفظ بصوت الأجداد كما هو، بكل دفئه وتفاصيله.</p></div>
+        <div class="card"><div class="symbol">🌳</div><h3>شجرة العائلة</h3><p>نتعرّف على جذورنا وصلاتنا العائلية.</p></div>
+        <div class="card"><div class="symbol">🗺️</div><h3>خريطة الجذور</h3><p>نوثّق الأماكن التي بدأت منها حكاياتنا.</p></div>
+        <div class="card"><div class="symbol">📖</div><h3>قصصنا المكتوبة</h3><p>نحوّل الذكريات الموثّقة إلى قصص تحفظها الأجيال.</p></div>
+      </div>
+    </section>
+
+    <section class="story" id="heritage">
+      <div class="section-title">
+        <h2>تراثنا كنز لا يُنسى</h2>
+        <p>تفاصيل صغيرة تصنع حكاية شعب وعائلة.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="symbol">🍲</div><h3>مطبخ تيتا</h3><p>وصفاتنا العائلية وأسرار أكل زمان.</p></div>
+        <div class="card"><div class="symbol">🎶</div><h3>أغانينا وأهازيجنا</h3><p>الأغاني الشعبية التي عاشت معنا.</p></div>
+        <div class="card"><div class="symbol">🌿</div><h3>أمثالنا وعاداتنا</h3><p>كلمات وعادات تحمل روح المكان.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>كل عائلة تملك كنزاً من الحكايات</h2>
+        <blockquote>«يمكن ننسى تفاصيل الأيام، بس صوت اللي بنحبهم لازم يضل معنا.»</blockquote>
+        <p>ذاكرة — لأن كل حكاية بتستحق تضل عايشة.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo">THAKIRA <span>ذاكرة</span></div>
+    <p>Every Story Deserves to Live Forever.</p>
+    <p>© 2026 THAKIRA · جميع الحقوق محفوظة</p>
+  </footer>
 </body>
 </html>
-
