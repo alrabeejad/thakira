@@ -127,80 +127,348 @@
       </div>
     </section>
 
-<section id="family-tree"> 
+<section id="family-tree">
+  <style>
+    #family-tree {
+      direction: rtl;
+      text-align: right;
+    }
+    #family-tree .tree-panel {
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      margin: 20px 0;
+      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+    }
+    #family-tree .tree-form {
+      display: grid;
+      gap: 12px;
+    }
+    #family-tree input,
+    #family-tree select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 9px;
+      font-size: 16px;
+      box-sizing: border-box;
+      background: white;
+    }
+    #family-tree .tree-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 16px;
+      cursor: pointer;
+      font-size: 15px;
+      margin: 3px;
+      background: #245b45;
+      color: white;
+    }
+    #family-tree .tree-button.secondary {
+      background: #777;
+    }
+    #family-tree .tree-button.delete {
+      background: #a33b35;
+    }
+    #family-tree .tree-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    #family-tree .person-card {
+      background: #f5f8f5;
+      border: 1px solid #dce7dc;
+      border-radius: 13px;
+      padding: 15px;
+      overflow-wrap: anywhere;
+    }
+    #family-tree .person-card h4 {
+      margin: 5px 0 10px;
+      color: #245b45;
+      font-size: 18px;
+    }
+    #family-tree .person-card p {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    #family-tree .tree-note {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.8;
+    }
+  </style>
+
   <div class="section-title">
     <h2>🌳 شجرة عائلتنا</h2>
-    <p>من جذور أجدادنا تبدأ حكايتنا، ومنهم تمتد فروع عائلتنا.</p>
+    <p>كل اسم جذر، وكل فرد حكاية، وكل جيل امتداد لجيل قبله.</p>
   </div>
 
-  <div class="card">
-    <h3>الجيل الأول: الأجداد</h3>
-    <div class="cards">
-      <div class="card">
-        <div class="symbol">👴</div>
-        <h3>جد الأب</h3>
-        <p>الاسم: لم يُضف بعد</p>
-      </div>
-      <div class="card">
-        <div class="symbol">👵</div>
-        <h3>جدة الأب</h3>
-        <p>الاسم: لم يُضف بعد</p>
-      </div>
-      <div class="card">
-        <div class="symbol">👴</div>
-        <h3>جد الأم</h3>
-        <p>الاسم: لم يُضف بعد</p>
-      </div>
-      <div class="card">
-        <div class="symbol">👵</div>
-        <h3>جدة الأم</h3>
-        <p>الاسم: لم يُضف بعد</p>
-      </div>
-    </div>
+  <div class="tree-panel">
+    <h3 id="tree-form-title">إضافة فرد جديد للعائلة</h3>
+
+    <form class="tree-form" id="family-person-form">
+      <label for="tree-name">اسم الفرد</label>
+      <input id="tree-name" type="text" placeholder="اكتب الاسم هنا" required>
+
+      <label for="tree-role">صلة القرابة</label>
+      <select id="tree-role">
+        <option value="جد">جد</option>
+        <option value="جدة">جدة</option>
+        <option value="أب">أب</option>
+        <option value="أم">أم</option>
+        <option value="ابن">ابن</option>
+        <option value="ابنة">ابنة</option>
+        <option value="أخ">أخ</option>
+        <option value="أخت">أخت</option>
+        <option value="عم">عم</option>
+        <option value="عمة">عمة</option>
+        <option value="خال">خال</option>
+        <option value="خالة">خالة</option>
+        <option value="قريب آخر">قريب آخر</option>
+      </select>
+
+      <label for="tree-father">الأب (اختياري)</label>
+      <select id="tree-father">
+        <option value="">لم يتم التحديد</option>
+      </select>
+
+      <label for="tree-mother">الأم (اختياري)</label>
+      <select id="tree-mother">
+        <option value="">لم يتم التحديد</option>
+      </select>
+
+      <button class="tree-button" type="submit" id="tree-save">
+        إضافة إلى شجرة العائلة
+      </button>
+
+      <button class="tree-button secondary" type="button" id="tree-cancel" hidden>
+        إلغاء التعديل
+      </button>
+    </form>
+
+    <p class="tree-note">
+      يمكنك إضافة الأجداد أولاً، ثم إضافة الأبناء والأحفاد وربط كل شخص بوالديه.
+    </p>
   </div>
 
-  <div class="card">
-    <h3>الجيل الثاني: الوالدان</h3>
-    <div class="cards">
-      <div class="card">
-        <div class="symbol">👨</div>
-        <h3>الأب</h3>
-        <p>الاسم: لم يُضف بعد</p>
-        <p>ابن عائلة جد الأب وجدة الأب.</p>
-      </div>
-      <div class="card">
-        <div class="symbol">👩</div>
-        <h3>الأم</h3>
-        <p>الاسم: لم يُضف بعد</p>
-        <p>ابنة عائلة جد الأم وجدة الأم.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>الجيل الثالث: الأبناء والأحفاد</h3>
-    <div class="cards">
-      <div class="card">
-        <div class="symbol">👦</div>
-        <h3>الابن الأول</h3>
-        <p>الاسم: لم يُضف بعد</p>
-      </div>
-      <div class="card">
-        <div class="symbol">👧</div>
-        <h3>الابنة الثانية</h3>
-        <p>الاسم: لم يُضف بعد</p>
-      </div>
-      <div class="card">
-        <div class="symbol">👶</div>
-        <h3>فرد جديد</h3>
-        <p>يمكن إضافة أفراد آخرين لاحقاً.</p>
-      </div>
-    </div>
+  <div class="tree-panel">
+    <h3>أفراد عائلتنا ❤️</h3>
+    <p id="tree-count">عدد الأفراد: 0</p>
+    <div id="family-people-list" class="tree-grid"></div>
+    <p id="tree-empty" class="tree-note">
+      لم تتم إضافة أفراد بعد. ابدأ بإضافة أول اسم من النموذج أعلاه.
+    </p>
   </div>
 
   <p style="text-align:center; margin-top:20px;">
     ❤️ كل فرد جزء من حكاية عائلتنا.
   </p>
+
+  <script>
+    (function () {
+      const storageKey = "thakiraFamilyTreeV1";
+      const form = document.getElementById("family-person-form");
+      const nameInput = document.getElementById("tree-name");
+      const roleInput = document.getElementById("tree-role");
+      const fatherInput = document.getElementById("tree-father");
+      const motherInput = document.getElementById("tree-mother");
+      const list = document.getElementById("family-people-list");
+      const count = document.getElementById("tree-count");
+      const empty = document.getElementById("tree-empty");
+      const saveButton = document.getElementById("tree-save");
+      const cancelButton = document.getElementById("tree-cancel");
+      const formTitle = document.getElementById("tree-form-title");
+
+      let people = [];
+      let editingId = null;
+
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) people = parsed;
+        }
+      } catch (error) {
+        people = [];
+      }
+
+      function savePeople() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(people));
+          return true;
+        } catch (error) {
+          alert("تعذر حفظ البيانات على هذا الجهاز. تحقق من إعدادات المتصفح.");
+          return false;
+        }
+      }
+
+      function makeOption(value, label) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        return option;
+      }
+
+      function updateParentLists() {
+        const oldFather = fatherInput.value;
+        const oldMother = motherInput.value;
+
+        fatherInput.replaceChildren(makeOption("", "لم يتم التحديد"));
+        motherInput.replaceChildren(makeOption("", "لم يتم التحديد"));
+
+        people.forEach(function (person) {
+          if (person.id === editingId) return;
+
+          const label = person.name + " (" + person.role + ")";
+          fatherInput.appendChild(makeOption(person.id, label));
+          motherInput.appendChild(makeOption(person.id, label));
+        });
+
+        if (people.some(p => p.id === oldFather && p.id !== editingId)) {
+          fatherInput.value = oldFather;
+        }
+        if (people.some(p => p.id === oldMother && p.id !== editingId)) {
+          motherInput.value = oldMother;
+        }
+      }
+
+      function findPerson(id) {
+        return people.find(person => person.id === id);
+      }
+
+      function makeText(tag, text, parent) {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        parent.appendChild(element);
+        return element;
+      }
+
+      function renderPeople() {
+        list.replaceChildren();
+        count.textContent = "عدد الأفراد: " + people.length;
+        empty.hidden = people.length > 0;
+
+        people.forEach(function (person) {
+          const card = document.createElement("div");
+          card.className = "person-card";
+
+          const symbol = makeText("div", "🌳", card);
+          symbol.style.fontSize = "25px";
+
+          makeText("h4", person.name, card);
+          makeText("p", "صلة القرابة: " + person.role, card);
+
+          const father = findPerson(person.fatherId);
+          const mother = findPerson(person.motherId);
+
+          makeText("p", "الأب: " + (father ? father.name : "غير محدد"), card);
+          makeText("p", "الأم: " + (mother ? mother.name : "غير محددة"), card);
+
+          const editButton = document.createElement("button");
+          editButton.type = "button";
+          editButton.className = "tree-button";
+          editButton.textContent = "تعديل";
+          editButton.addEventListener("click", function () {
+            editingId = person.id;
+            nameInput.value = person.name;
+            roleInput.value = person.role;
+            updateParentLists();
+            fatherInput.value = person.fatherId || "";
+            motherInput.value = person.motherId || "";
+            formTitle.textContent = "تعديل بيانات الفرد";
+            saveButton.textContent = "حفظ التعديلات";
+            cancelButton.hidden = false;
+            form.scrollIntoView({ behavior: "smooth" });
+          });
+          card.appendChild(editButton);
+
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.className = "tree-button delete";
+          deleteButton.textContent = "حذف";
+          deleteButton.addEventListener("click", function () {
+            const hasChildren = people.some(
+              p => p.fatherId === person.id || p.motherId === person.id
+            );
+
+            const message = hasChildren
+              ? "هذا الشخص مرتبط بأفراد آخرين. حذفه سيزيل ارتباط الأبوة أو الأمومة عنهم. هل تريد المتابعة؟"
+              : "هل تريد حذف هذا الفرد من الشجرة؟";
+
+            if (!confirm(message)) return;
+
+            people = people.filter(p => p.id !== person.id);
+            people.forEach(function (p) {
+              if (p.fatherId === person.id) p.fatherId = "";
+              if (p.motherId === person.id) p.motherId = "";
+            });
+
+            savePeople();
+            if (editingId === person.id) resetForm();
+            updateParentLists();
+            renderPeople();
+          });
+          card.appendChild(deleteButton);
+
+          list.appendChild(card);
+        });
+      }
+
+      function resetForm() {
+        form.reset();
+        editingId = null;
+        formTitle.textContent = "إضافة فرد جديد للعائلة";
+        saveButton.textContent = "إضافة إلى شجرة العائلة";
+        cancelButton.hidden = true;
+        updateParentLists();
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = nameInput.value.trim();
+        if (!name) {
+          alert("يرجى كتابة اسم الفرد.");
+          return;
+        }
+
+        const fatherId = fatherInput.value;
+        const motherId = motherInput.value;
+
+        if (fatherId && fatherId === motherId) {
+          alert("يرجى اختيار شخص مختلف للأب والأم.");
+          return;
+        }
+
+        const record = {
+          id: editingId || (Date.now().toString() + Math.random().toString(16).slice(2)),
+          name: name,
+          role: roleInput.value,
+          fatherId: fatherId,
+          motherId: motherId
+        };
+
+        if (editingId) {
+          const index = people.findIndex(p => p.id === editingId);
+          if (index !== -1) people[index] = record;
+        } else {
+          people.push(record);
+        }
+
+        if (savePeople()) {
+          resetForm();
+          renderPeople();
+        }
+      });
+
+      cancelButton.addEventListener("click", resetForm);
+
+      updateParentLists();
+      renderPeople();
+    })();
+  </script>
+</section>
+
 </section>
 
     <section id="memories">
