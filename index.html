@@ -343,76 +343,158 @@
         return element;
       }
 
-      function renderPeople() {
-        list.replaceChildren();
-        count.textContent = "عدد الأفراد: " + people.length;
-        empty.hidden = people.length > 0;
+      
 
-        people.forEach(function (person) {
-          const card = document.createElement("div");
-          card.className = "person-card";
+function renderPeople() {
+  list.replaceChildren();
+  count.textContent = "عدد الأفراد: " + people.length;
+  empty.hidden = people.length > 0;
 
-          const symbol = makeText("div", "🌳", card);
-          symbol.style.fontSize = "25px";
+  if (people.length === 0) return;
 
-          makeText("h4", person.name, card);
-          makeText("p", "صلة القرابة: " + person.role, card);
+  const levels = new Map();
 
-          const father = findPerson(person.fatherId);
-          const mother = findPerson(person.motherId);
+  function getLevel(person, visited = new Set()) {
+    if (!person) return 0;
+    if (visited.has(person.id)) return 0;
 
-          makeText("p", "الأب: " + (father ? father.name : "غير محدد"), card);
-          makeText("p", "الأم: " + (mother ? mother.name : "غير محددة"), card);
+    visited.add(person.id);
 
-          const editButton = document.createElement("button");
-          editButton.type = "button";
-          editButton.className = "tree-button";
-          editButton.textContent = "تعديل";
-          editButton.addEventListener("click", function () {
-            editingId = person.id;
-            nameInput.value = person.name;
-            roleInput.value = person.role;
-            updateParentLists();
-            fatherInput.value = person.fatherId || "";
-            motherInput.value = person.motherId || "";
-            formTitle.textContent = "تعديل بيانات الفرد";
-            saveButton.textContent = "حفظ التعديلات";
-            cancelButton.hidden = false;
-            form.scrollIntoView({ behavior: "smooth" });
-          });
-          card.appendChild(editButton);
+    const father = findPerson(person.fatherId);
+    const mother = findPerson(person.motherId);
 
-          const deleteButton = document.createElement("button");
-          deleteButton.type = "button";
-          deleteButton.className = "tree-button delete";
-          deleteButton.textContent = "حذف";
-          deleteButton.addEventListener("click", function () {
-            const hasChildren = people.some(
-              p => p.fatherId === person.id || p.motherId === person.id
-            );
+    if (!father && !mother) return 0;
 
-            const message = hasChildren
-              ? "هذا الشخص مرتبط بأفراد آخرين. حذفه سيزيل ارتباط الأبوة أو الأمومة عنهم. هل تريد المتابعة؟"
-              : "هل تريد حذف هذا الفرد من الشجرة؟";
+    const fatherLevel = father
+      ? getLevel(father, new Set(visited))
+      : -1;
 
-            if (!confirm(message)) return;
+    const motherLevel = mother
+      ? getLevel(mother, new Set(visited))
+      : -1;
 
-            people = people.filter(p => p.id !== person.id);
-            people.forEach(function (p) {
-              if (p.fatherId === person.id) p.fatherId = "";
-              if (p.motherId === person.id) p.motherId = "";
-            });
+    return Math.max(fatherLevel, motherLevel) + 1;
+  }
 
-            savePeople();
-            if (editingId === person.id) resetForm();
-            updateParentLists();
-            renderPeople();
-          });
-          card.appendChild(deleteButton);
+  people.forEach(function(person) {
+    const level = getLevel(person);
+    if (!levels.has(level)) levels.set(level, []);
+    levels.get(level).push(person);
+  });
 
-          list.appendChild(card);
+  const sortedLevels = Array.from(levels.keys()).sort((a, b) => a - b);
+
+  sortedLevels.forEach(function(level, index) {
+    const section = document.createElement("div");
+    section.style.marginBottom = "25px";
+
+    const heading = document.createElement("h3");
+    heading.textContent = [
+      "الجيل الأول: الجذور والأجداد",
+      "الجيل الثاني: الأبناء",
+      "الجيل الثالث: الأحفاد",
+      "الجيل الرابع",
+      "الجيل الخامس"
+    ][level] || "الجيل " + (level + 1);
+
+    heading.style.textAlign = "center";
+    heading.style.color = "#245b45";
+    section.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "tree-grid";
+
+    levels.get(level).forEach(function(person) {
+      const card = document.createElement("div");
+      card.className = "person-card";
+      card.style.textAlign = "center";
+      card.style.borderTop = "4px solid #245b45";
+
+      makeText("div", "🌳", card).style.fontSize = "25px";
+      makeText("h4", person.name, card);
+      makeText("p", "صلة القرابة: " + person.role, card);
+
+      const father = findPerson(person.fatherId);
+      const mother = findPerson(person.motherId);
+
+      makeText(
+        "p",
+        "👨 الأب: " + (father ? father.name : "غير محدد"),
+        card
+      );
+
+      makeText(
+        "p",
+        "👩 الأم: " + (mother ? mother.name : "غير محددة"),
+        card
+      );
+
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.className = "tree-button";
+      editButton.textContent = "تعديل";
+
+      editButton.addEventListener("click", function() {
+        editingId = person.id;
+        nameInput.value = person.name;
+        roleInput.value = person.role;
+        updateParentLists();
+        fatherInput.value = person.fatherId || "";
+        motherInput.value = person.motherId || "";
+        formTitle.textContent = "تعديل بيانات الفرد";
+        saveButton.textContent = "حفظ التعديلات";
+        cancelButton.hidden = false;
+        form.scrollIntoView({ behavior: "smooth" });
+      });
+
+      card.appendChild(editButton);
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "tree-button delete";
+      deleteButton.textContent = "حذف";
+
+      deleteButton.addEventListener("click", function() {
+        const hasChildren = people.some(
+          p => p.fatherId === person.id || p.motherId === person.id
+        );
+
+        const message = hasChildren
+          ? "هذا الشخص مرتبط بأفراد آخرين. حذفه سيزيل ارتباطه بهم. هل تريد المتابعة؟"
+          : "هل تريد حذف هذا الفرد؟";
+
+        if (!confirm(message)) return;
+
+        people = people.filter(p => p.id !== person.id);
+
+        people.forEach(function(p) {
+          if (p.fatherId === person.id) p.fatherId = "";
+          if (p.motherId === person.id) p.motherId = "";
         });
-      }
+
+        savePeople();
+        if (editingId === person.id) resetForm();
+        updateParentLists();
+        renderPeople();
+      });
+
+      card.appendChild(deleteButton);
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    list.appendChild(section);
+
+    if (index < sortedLevels.length - 1) {
+      const connector = document.createElement("div");
+      connector.textContent = "⬇️ امتداد العائلة إلى الجيل التالي ⬇️";
+      connector.style.textAlign = "center";
+      connector.style.padding = "12px";
+      connector.style.color = "#245b45";
+      section.appendChild(connector);
+    }
+  });
+}
 
       function resetForm() {
         form.reset();
