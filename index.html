@@ -231,7 +231,7 @@
       <div class="symbol">👵</div>
       <h3>جدة الأم</h3>
       <p>هنا نحفظ صوتها وأمثالها وذكرياتها.</p>
-      <button class="action" onclick="alert('قريباً سنضيف ملف الجدة مع ذاكرة ❤️')">ملف الجدة</button>
+      <button class="action" onclick="document.getElementById('grandmother-mother-profile').scrollIntoView({behavior:'smooth'})">ملف الجدة</button>
     </div>
   </div>
 </section>
@@ -292,6 +292,34 @@
     <p>كل ذكرى لها مكان، وكل حكاية تستحق أن تبقى.</p>
   </div>
 </section>
+ <section id="grandmother-mother-profile">
+  <div class="section-title">
+    <h2>حكاية جدّتنا من جهة الأم</h2>
+    <p>حكاياتها وحنانها وذكريات بيتها التي نريد أن تبقى.</p>
+  </div>
+
+  <button class="action" onclick="document.getElementById('grandparents').scrollIntoView({behavior:'smooth'})">
+    العودة إلى الأجداد
+  </button>
+
+  <div class="card">
+    <h3>معلومات جدّتنا</h3>
+    <p>الاسم الكامل: لم يُضف بعد</p>
+    <p>تاريخ الميلاد: لم يُضف بعد</p>
+    <p>مكان الميلاد: لم يُضف بعد</p>
+    <p>مكان الإقامة: لم يُضف بعد</p>
+
+    <h3>نبذة عن حياتها</h3>
+    <p>هنا نكتب سيرتها، طفولتها، عائلتها، رحلاتها وأجمل ذكرياتها.</p>
+
+    <h3>🎙️ حكاياتها الصوتية</h3>
+    <p>هنا سنحفظ تسجيلات صوتها الأصلية وحكاياتها كما روتها بنفسها.</p>
+    <p>ميزة التسجيل الصوتي سيتم ربطها لاحقاً.</p>
+
+    <h3>📖 ذكرياتها وقصصها</h3>
+    <p>كل ذكرى لها مكان، وكل حكاية تستحق أن تبقى.</p>
+  </div>
+ </section>
   </main> 
 
   <footer>
