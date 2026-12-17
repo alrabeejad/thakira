@@ -130,71 +130,82 @@
 <section id="family-tree">
   <style>
     #family-tree {
-      direction: rtl;
-      text-align: right;
-    }
-    #family-tree .tree-panel {
-      background: #fff;
-      padding: 20px;
-      border-radius: 16px;
-      margin: 20px 0;
-      box-shadow: 0 3px 12px rgba(0,0,0,.07);
-    }
-    #family-tree .tree-form {
-      display: grid;
-      gap: 12px;
-    }
-    #family-tree input,
-    #family-tree select {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #ccc;
-      border-radius: 9px;
-      font-size: 16px;
-      box-sizing: border-box;
-      background: white;
-    }
-    #family-tree .tree-button {
-      border: 0;
-      border-radius: 9px;
-      padding: 11px 16px;
-      cursor: pointer;
-      font-size: 15px;
-      margin: 3px;
-      background: #245b45;
-      color: white;
-    }
-    #family-tree .tree-button.secondary {
-      background: #777;
-    }
-    #family-tree .tree-button.delete {
-      background: #a33b35;
-    }
-    #family-tree .tree-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-    }
-    #family-tree .person-card {
-      background: #f5f8f5;
-      border: 1px solid #dce7dc;
-      border-radius: 13px;
-      padding: 15px;
-      overflow-wrap: anywhere;
-    }
-    #family-tree .person-card h4 {
-      margin: 5px 0 10px;
-      color: #245b45;
-      font-size: 18px;
-    }
-    #family-tree .person-card p {
-      margin: 6px 0;
-      font-size: 14px;
-    }
-    #family-tree .tree-note {
-      font-size: 13px;
-      color: #666;
-      line-height: 1.8;
+  background: linear-gradient(160deg, #102f27 0%, #174638 55%, #0c2922 100%);
+  padding: 55px 22px;
+  border-radius: 24px;
+  color: #f5eedc;
+  position: relative;
+  overflow: hidden;
+}
+
+#family-tree h2,
+#family-tree h3 {
+  color: #e3c77e;
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+
+#family-tree input,
+#family-tree select {
+  background: #fffdf5;
+  color: #183b30;
+  border: 1px solid #c5a65b;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+#family-tree button {
+  background: #1b5140;
+  color: #f8efd9;
+  border: 1px solid #c5a65b;
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#family-tree button:hover {
+  background: #c5a65b;
+  color: #17382e;
+}
+
+#family-tree .person-card {
+  background: linear-gradient(145deg, #fffdf5, #f1e8d2);
+  color: #183b30;
+  border: 1px solid #c5a65b;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+#family-tree .person-card h3 {
+  color: #174638;
+}
+
+#family-tree .generation {
+  margin: 28px 0;
+  padding: 20px;
+  border: 1px solid rgba(197, 166, 91, 0.45);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+#family-tree .generation-title {
+  color: #e3c77e;
+  text-align: center;
+  font-size: 1.15rem;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 600px) {
+  #family-tree {
+    padding: 35px 12px;
+  }
+
+  #family-tree .person-card {
+    margin: 10px 0;
+  }
     }
   </style>
 
